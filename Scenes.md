@@ -10,4 +10,16 @@ here is were you init all your stuff, avoid using new because you may find  unin
 this function is call each update with the delta time(elapsed time) since the last call. It's important to call super.update(dt); or the scene children won't be updated.
 
 ### `override function load(resources:Resources)`
-in this function you need to tell khawy what assets you are going to use in the scene. You do that by adding loaders to resources.
+in this function you need to tell khawy what assets you are going to use in the scene. You do that by adding loaders to resources. 
+
+For example:
+
+    override function load(resources:Resources) {
+        resources.add(new DataLoader(room+"_tmx"));
+        var atlas=new JoinAtlas(2048,2048);
+        atlas.add(new TilesheetLoader("tiles", 10,10,1));
+        atlas.add(new SparrowLoader("skins", "skins_xml"));
+        resources.add(atlas);
+    }
+
+
