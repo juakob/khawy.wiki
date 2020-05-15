@@ -6,3 +6,6 @@ if we would like to load a sound we would call
 resources.add(new SoundLoader("mySound"));
 
 When we change the state all the resources will be unloaded. 
+
+You can disable loading objects and manually do it by setting  Simulation.i.manualLoad = true;
+*JoinAtlas will still be created in each load
